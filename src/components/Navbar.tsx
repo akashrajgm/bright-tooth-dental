@@ -135,6 +135,9 @@ export default function Navbar() {
                 <span className="text-[10px] font-semibold text-[#088395] uppercase tracking-wider">
                   Multispeciality Dental Care
                 </span>
+                <span className="hidden sm:block text-[9.5px] italic font-medium text-brand-navy/65 tracking-wide mt-0.5">
+                  Advanced Care. Brighter Smiles
+                </span>
               </div>
             </a>
 
@@ -207,6 +210,7 @@ export default function Navbar() {
                   <div className="flex flex-col leading-tight">
                     <span className="font-serif text-base font-bold text-brand-navy">Bright Tooth</span>
                     <span className="text-[9px] font-semibold text-[#088395] uppercase tracking-wider">Multispeciality Dental Care</span>
+                    <span className="text-[9px] italic font-medium text-brand-navy/65 tracking-wide">Advanced Care. Brighter Smiles</span>
                   </div>
                 </div>
                 <button
