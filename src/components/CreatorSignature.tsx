@@ -157,7 +157,14 @@ export default function CreatorSignature() {
               </div>
 
               <div>
-                <span className="font-serif text-xl sm:text-2xl font-extrabold tracking-wide text-[#31AAA9] block leading-none">
+                <span
+                  className="font-serif text-xl sm:text-2xl font-extrabold tracking-wide text-[#31AAA9] block leading-none"
+                  style={{
+                    WebkitTextStroke: "0.5px rgba(255, 255, 255, 0.72)",
+                    textShadow:
+                      "0 0 12px rgba(255, 255, 255, 0.25), 0 1px 3px rgba(0, 0, 0, 0.9)",
+                  }}
+                >
                   Akash Raj
                 </span>
                 <p className="text-[11px] font-semibold text-[#F8E0A4] mt-1.5 tracking-wide">
