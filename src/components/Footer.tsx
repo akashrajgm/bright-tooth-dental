@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MapPin, Phone, Clock, ExternalLink, Star, Shield } from "lucide-react";
+import CreatorSignature from "@/components/CreatorSignature";
 
 export default function Footer() {
   const [year] = useState(() => new Date().getFullYear());
@@ -133,12 +134,13 @@ export default function Footer() {
         {/* Sub-footer */}
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 gap-4 text-xs text-white/40 font-light">
           <p>© {year} Bright Tooth Multispeciality Dental Care. All rights reserved.</p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-4 sm:gap-5">
             <span className="flex items-center gap-1.5 text-[#7AB2B1] font-medium">
               <Shield className="w-3.5 h-3.5" />
               Kumaraswamy Layout, Bengaluru
             </span>
             <span>Managed by Dr. Devika & Dr. Shadakshari</span>
+            <CreatorSignature />
           </div>
         </div>
       </div>
