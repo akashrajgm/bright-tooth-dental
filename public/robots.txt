@@ -31,5 +31,6 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# Sitemap Index
+# Sitemap & AI Summary Index
 Sitemap: https://bright-tooth-dental.vercel.app/sitemap.xml
+# LLMs.txt: https://bright-tooth-dental.vercel.app/llm.txt

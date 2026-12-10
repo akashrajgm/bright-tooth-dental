@@ -1,0 +1,42 @@
+# Bright Tooth Multispeciality Dental Care
+
+> Comfort-focused, gentle multispeciality dental clinic in Kumaraswamy Layout, Bengaluru (5.0 ★ Google Rating, 100+ patient reviews).
+
+## Clinic Overview
+- **Name:** Bright Tooth Multispeciality Dental Care
+- **Tagline:** Advanced Care. Brighter Smiles
+- **Website:** https://bright-tooth-dental.vercel.app/
+- **Phone / Emergency Line:** +91 78925 20522
+- **WhatsApp Instant Booking:** https://bright-tooth-dental.vercel.app/#booking
+- **Google Maps:** https://www.google.com/maps/search/?api=1&query=Bright+Tooth+Multispeciality+Dental+Care+Kumaraswamy+Layout
+
+## Location & Operating Hours
+- **Address:** Sri Lakshmi Venkateshwara Arcade, #1319, Vyasaraya Ballal Rd, Opposite Water Tank, 1st Stage, Kumaraswamy Layout, Bengaluru, Karnataka – 560111, India
+- **Monday – Saturday:** 9:00 AM – 9:00 PM
+- **Sunday:** 10:30 AM – 2:00 PM
+- **Open:** All 7 days a week
+
+## Lead Doctors
+- **Dr. Devika Hiremath** — BDS – Cosmetic & Restorative Dentistry (Reg. No. 56265A). Specializes in Aesthetic Dentistry, Restorative Smiles, Tooth-Colored Fillings, and Teeth Polishing.
+- **Dr. Shadakshari** — BDS – Root Canal Specialist (Reg. No. 48190A). Specializes in Root Canal Therapy, Dental Implants, Oral Surgery, and Gentle Extractions.
+
+## Dental Services Offered
+- **Painless Root Canal Treatment:** Single-session relief from severe toothache with modern gentle anesthesia.
+- **Precision Zirconia Crowns & Restoration:** Biocompatible zirconia and porcelain crowns with custom shade matching.
+- **Tear-Free Pediatric & Kids Dentistry:** Gentle, stress-free checkups, cavity prevention, and oral hygiene education for children.
+- **Comfort Wisdom Tooth & Extractions:** Ultra-gentle wisdom tooth removal and extractions with minimal downtime.
+- **Cosmetic Smile Makeover & Aligners:** Custom aesthetic smile design, clear aligner consultations, and conservative restorative dentistry.
+
+## Booking & Payment Policy
+- **Zero Advance Payment:** Reserve any appointment slot online via WhatsApp with no advance deposit required.
+- **Accepted Payments:** Cash, UPI (GPay, PhonePe, Paytm), Credit Cards, Debit Cards, Net Banking.
+
+## Key Sections & Endpoints
+- [Home](https://bright-tooth-dental.vercel.app/#home)
+- [Doctors](https://bright-tooth-dental.vercel.app/#doctors)
+- [Services](https://bright-tooth-dental.vercel.app/#services)
+- [Clinic Gallery](https://bright-tooth-dental.vercel.app/#gallery)
+- [Patient Reviews](https://bright-tooth-dental.vercel.app/#reviews)
+- [Patient FAQs](https://bright-tooth-dental.vercel.app/#faq)
+- [Book Appointment](https://bright-tooth-dental.vercel.app/#booking)
+- [Sitemap](https://bright-tooth-dental.vercel.app/sitemap.xml)
