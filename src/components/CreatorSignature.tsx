@@ -8,7 +8,7 @@ import { Sparkles, X } from "lucide-react";
 export default function CreatorSignature() {
   const [hovered, setHovered] = useState(false);
   const [open, setOpen] = useState(false);
-  const [stage, setStage] = useState<"hello" | "reveal">("hello");
+  const [showDetails, setShowDetails] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
 
   // Magnetic pull spring values for footer trigger
@@ -31,14 +31,14 @@ export default function CreatorSignature() {
     mouseY.set(0);
   };
 
-  // Manage two-stage Apple-style sequence + Escape key + body scroll lock
+  // Trigger details smoothly right after cursive name finishes drawing
   useEffect(() => {
     if (!open) return;
 
-    setStage("hello");
+    setShowDetails(false);
     const timer = setTimeout(() => {
-      setStage("reveal");
-    }, 1950);
+      setShowDetails(true);
+    }, 1350);
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -69,7 +69,7 @@ export default function CreatorSignature() {
           startVelocity: 28,
           scalar: 0.8,
           origin: { x: originX, y: originY },
-          colors: ["#A82020", "#F8E0A4", "#31AAA9", "#ffffff"],
+          colors: ["#ffffff", "#31AAA9", "#F8E0A4"],
           disableForReducedMotion: true,
         });
       } catch {}
@@ -98,7 +98,7 @@ export default function CreatorSignature() {
                 className="fixed inset-0 z-[100] flex items-center justify-center p-6 sm:p-10 select-none"
                 style={{
                   minHeight: "100dvh",
-                  background: "rgba(5, 8, 12, 0.68)",
+                  background: "rgba(6, 10, 14, 0.72)",
                   backdropFilter: "blur(24px)",
                   WebkitBackdropFilter: "blur(24px)",
                 }}
@@ -120,165 +120,124 @@ export default function CreatorSignature() {
                   <X className="w-5 h-5" />
                 </motion.button>
 
-                {/* Centered Responsive Stage */}
-                <div
+                {/* Single Unified Scene: Cursive "Akash Raj" stays on screen while logo & text reveal below */}
+                <motion.div
+                  layout
                   onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center"
+                  className="relative w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center px-3"
                 >
-                  <AnimatePresence mode="wait">
-                    {stage === "hello" ? (
-                      /* ── Stage 1: Apple-style Cursive "Akash Raj" Letter-by-Letter Reveal ── */
-                      <motion.div
-                        key="hello-stage"
-                        initial={{ opacity: 0, scale: 0.94 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, y: -24, scale: 0.96 }}
-                        transition={{ duration: 0.45, ease: "easeOut" }}
-                        className="flex flex-col items-center"
-                      >
-                        <div
-                          className="flex items-baseline justify-center py-4 px-2"
+                  {/* 1. Cursive "Akash Raj" Letter-by-Letter */}
+                  <motion.div
+                    layout
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex flex-col items-center"
+                  >
+                    <div
+                      className="flex items-baseline justify-center py-2"
+                      style={{
+                        fontFamily:
+                          "'Snell Roundhand', 'Apple Chancery', 'Brush Script MT', 'Segoe Script', cursive",
+                      }}
+                    >
+                      {nameLetters.map((char, idx) => (
+                        <motion.span
+                          key={idx}
+                          initial={{
+                            opacity: 0,
+                            y: 24,
+                            scale: 0.85,
+                            filter: "blur(8px)",
+                          }}
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            scale: 1,
+                            filter: "blur(0px)",
+                          }}
+                          transition={{
+                            duration: 0.42,
+                            delay: idx * 0.1,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="text-5xl sm:text-7xl md:text-8xl font-normal text-white tracking-normal inline-block"
                           style={{
-                            fontFamily:
-                              "'Snell Roundhand', 'Apple Chancery', 'Brush Script MT', 'Segoe Script', cursive",
+                            textShadow: "0 0 28px rgba(255, 255, 255, 0.25)",
                           }}
                         >
-                          {nameLetters.map((char, idx) => (
-                            <motion.span
-                              key={idx}
-                              initial={{
-                                opacity: 0,
-                                y: 24,
-                                scale: 0.85,
-                                filter: "blur(8px)",
-                              }}
-                              animate={{
-                                opacity: 1,
-                                y: 0,
-                                scale: 1,
-                                filter: "blur(0px)",
-                              }}
-                              transition={{
-                                duration: 0.42,
-                                delay: idx * 0.11,
-                                ease: [0.22, 1, 0.36, 1],
-                              }}
-                              className="text-5xl sm:text-7xl md:text-8xl font-normal text-white tracking-normal inline-block"
-                              style={{
-                                textShadow: "0 0 28px rgba(255, 255, 255, 0.25)",
-                              }}
-                            >
-                              {char}
-                            </motion.span>
-                          ))}
-                        </div>
+                          {char}
+                        </motion.span>
+                      ))}
+                    </div>
 
-                        {/* Flowing calligraphic pen flourish underneath */}
-                        <svg
-                          viewBox="0 0 260 18"
-                          fill="none"
-                          className="w-48 sm:w-64 h-4 -mt-1 overflow-visible"
-                        >
-                          <motion.path
-                            d="M4 12 C 65 2, 175 18, 256 6"
-                            stroke="url(#welcomePenGrad)"
-                            strokeWidth="2.5"
-                            strokeLinecap="round"
-                            initial={{ pathLength: 0, opacity: 0 }}
-                            animate={{ pathLength: 1, opacity: 1 }}
-                            transition={{
-                              delay: 0.75,
-                              duration: 0.85,
-                              ease: [0.22, 1, 0.36, 1],
-                            }}
-                          />
-                          <defs>
-                            <linearGradient id="welcomePenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                              <stop offset="0%" stopColor="#A82020" />
-                              <stop offset="50%" stopColor="#F8E0A4" />
-                              <stop offset="100%" stopColor="#31AAA9" />
-                            </linearGradient>
-                          </defs>
-                        </svg>
-                      </motion.div>
-                    ) : (
-                      /* ── Stage 2: Clean Studio Reveal ── */
+                    {/* Flowing calligraphic pen flourish underneath */}
+                    <svg
+                      viewBox="0 0 260 18"
+                      fill="none"
+                      className="w-48 sm:w-64 h-4 -mt-1 overflow-visible"
+                    >
+                      <motion.path
+                        d="M4 12 C 65 2, 175 18, 256 6"
+                        stroke="url(#welcomePenGrad)"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 1 }}
+                        transition={{
+                          delay: 0.7,
+                          duration: 0.75,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                      />
+                      <defs>
+                        <linearGradient id="welcomePenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.4" />
+                          <stop offset="50%" stopColor="#31AAA9" />
+                          <stop offset="100%" stopColor="#F8E0A4" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </motion.div>
+
+                  {/* 2. Details & Clean Monogram Logo Revealed Below the Same Name */}
+                  <AnimatePresence>
+                    {showDetails && (
                       <motion.div
-                        key="reveal-stage"
-                        initial={{ opacity: 0, y: 26, scale: 0.96 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 12 }}
+                        initial={{ opacity: 0, y: 22 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 10 }}
                         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                        className="flex flex-col items-center px-4"
+                        className="mt-7 flex flex-col items-center"
                       >
-                        {/* Bold & Stylish AR Monogram Emblem */}
+                        {/* Clean Minimal Frosted-Glass AR Logo */}
                         <motion.div
-                          initial={{ scale: 0.75, opacity: 0 }}
+                          initial={{ scale: 0.8, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
                           transition={{ delay: 0.08, type: "spring", stiffness: 260, damping: 20 }}
-                          className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center bg-[#A82020] text-[#F8E0A4] shadow-2xl border-2 border-[#F8E0A4]/60 mb-6 overflow-hidden"
+                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center bg-white/10 border border-white/30 text-white shadow-xl mb-4 backdrop-blur-md"
                           style={{
-                            boxShadow:
-                              "0 12px 35px rgba(168, 32, 32, 0.45), inset 0 1px 2px rgba(248, 224, 164, 0.35)",
+                            boxShadow: "0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25)",
                           }}
                         >
-                          <div
-                            className="absolute inset-0 pointer-events-none opacity-25"
-                            style={{
-                              background:
-                                "linear-gradient(135deg, #F8E0A4 0%, transparent 55%)",
-                            }}
-                          />
-                          <span className="relative font-serif font-black text-2xl sm:text-3xl tracking-tighter leading-none">
+                          <span className="font-serif font-black text-xl sm:text-2xl tracking-tighter text-white">
                             AR
                           </span>
                         </motion.div>
 
-                        {/* Name in Crisp White with Subtle Accent */}
-                        <motion.h2
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.16, duration: 0.4 }}
-                          className="font-serif text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-wide text-white leading-tight"
-                        >
-                          Akash Raj
-                        </motion.h2>
-
-                        {/* Role in Subtle Teal/Cream Accent */}
-                        <motion.p
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.24, duration: 0.4 }}
-                          className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#31AAA9] mt-3"
-                        >
+                        <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.24em] text-[#31AAA9]">
                           Web Design &amp; Development
-                        </motion.p>
+                        </p>
 
-                        {/* Divider */}
-                        <motion.div
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ delay: 0.3, duration: 0.5 }}
-                          className="h-px w-20 bg-[#F8E0A4]/50 my-5"
-                        />
-
-                        {/* White Description */}
-                        <motion.p
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.34, duration: 0.4 }}
-                          className="text-sm sm:text-base text-white/90 font-light max-w-md leading-relaxed"
-                        >
+                        <p className="text-sm sm:text-base text-white/90 font-light max-w-md leading-relaxed mt-3">
                           Designed and built for{" "}
-                          <span className="text-[#F8E0A4] font-medium">
+                          <span className="text-white font-medium">
                             Bright Tooth Multispeciality Dental Care
                           </span>
                           .
-                        </motion.p>
+                        </p>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               </motion.div>
             )}
           </AnimatePresence>,
