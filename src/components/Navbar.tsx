@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight, Star } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 const NAV_LINKS = [
   { label: "Home",              href: "#home"     },
@@ -158,6 +159,7 @@ export default function Navbar() {
             <div className="hidden lg:flex items-center flex-shrink-0">
               <a
                 href="#booking"
+                onClick={() => trackEvent("book_appointment_click", { location: "navbar_desktop" })}
                 className="btn-teal px-5.5 py-2.5 rounded-full text-white text-sm font-bold flex items-center gap-1.5 shadow-lg"
               >
                 Reserve Appointment

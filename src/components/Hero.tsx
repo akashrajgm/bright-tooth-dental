@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, Star, ShieldCheck } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
 const fadeUp  = { hidden: { opacity: 0, y: 32 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } } };
@@ -100,6 +101,7 @@ export default function Hero() {
           <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3">
             <a
               href="#booking"
+              onClick={() => trackEvent("book_appointment_click", { location: "hero" })}
               className="btn-teal px-8 py-4 rounded-full text-white font-bold flex items-center justify-center gap-2 group flex-1 sm:flex-initial"
             >
               Reserve a Slot
@@ -107,6 +109,7 @@ export default function Hero() {
             </a>
             <a
               href="tel:+917892520522"
+              onClick={() => trackEvent("phone_call_click", { location: "hero" })}
               className="px-8 py-4 rounded-full border-2 border-[#09637E]/30 text-[#09637E] font-bold text-center hover:bg-[#EBF5F7] transition-all duration-300 flex items-center justify-center gap-2 flex-1 sm:flex-initial"
             >
               Call +91 78925 20522
@@ -137,6 +140,7 @@ export default function Hero() {
               loop
               muted
               playsInline
+              preload="metadata"
               className="w-full h-full object-cover transform scale-[1.08] transition-transform duration-700 ease-out"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/15 via-transparent to-transparent pointer-events-none" />

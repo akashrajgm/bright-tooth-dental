@@ -52,6 +52,16 @@ export const metadata: Metadata = {
     shortcut: "/logo-emblem.jpg",
     apple: "/logo-emblem.jpg",
   },
+  alternates: {
+    canonical: "/",
+  },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
+        },
+      }
+    : {}),
   robots: {
     index: true,
     follow: true,
@@ -105,10 +115,15 @@ const jsonLdStructuredData = {
             "Thursday",
             "Friday",
             "Saturday",
-            "Sunday",
           ],
           "opens": "09:00",
           "closes": "21:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Sunday"],
+          "opens": "10:30",
+          "closes": "14:00",
         },
       ],
       "medicalSpecialty": [
@@ -201,7 +216,7 @@ const jsonLdStructuredData = {
           "name": "Is Bright Tooth Dental Care open on Sundays and weekends?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, Bright Tooth is open all 7 days a week, Monday through Sunday, from 9:00 AM to 9:00 PM. This allows working professionals, students, and families to visit at convenient times without missing work or school.",
+            "text": "Yes, Bright Tooth is open all 7 days a week: Monday through Saturday from 9:00 AM to 9:00 PM, and Sunday from 10:30 AM to 2:00 PM. This allows working professionals, students, and families to visit at convenient times without missing work or school.",
           },
         },
         {
@@ -241,6 +256,18 @@ export default function RootLayout({
       </head>
       <body className="antialiased bg-white text-brand-navy">
         {children}
+        {/* Google Analytics 4 (GA4) — activates automatically when NEXT_PUBLIC_GA_ID is set */}
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', { anonymize_ip: true });`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

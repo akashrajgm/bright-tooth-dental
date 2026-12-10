@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Phone, Calendar, Star, MessageSquare } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export default function StickyMobileBar() {
   const [visible, setVisible] = useState(false);
@@ -46,6 +47,7 @@ export default function StickyMobileBar() {
         {/* 1. Instant Phone Call */}
         <a
           href="tel:+917892520522"
+          onClick={() => trackEvent("phone_call_click", { location: "sticky_mobile_bar" })}
           className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-[#EBF5F7] border border-[#7AB2B1]/50 text-[#09637E] font-bold text-xs active:scale-[0.98] transition-transform shadow-sm"
           aria-label="Call clinic directly"
         >
@@ -56,6 +58,7 @@ export default function StickyMobileBar() {
         {/* 2. Instant WhatsApp Booking */}
         <a
           href="#booking"
+          onClick={() => trackEvent("book_appointment_click", { location: "sticky_mobile_bar" })}
           className="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-gradient-to-r from-[#09637E] to-[#088395] text-white font-bold text-xs active:scale-[0.98] transition-transform shadow-md shadow-[#09637E]/25"
           aria-label="Book appointment online"
         >

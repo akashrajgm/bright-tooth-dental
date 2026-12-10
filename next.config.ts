@@ -1,42 +1,49 @@
 import type { NextConfig } from "next";
 
 const securityHeaders = [
-  // 1. Prevent Clickjacking & Frame embedding
+  // 1. Enforce HTTPS via HSTS (2 years, preload-ready)
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
+  // 2. Prevent Clickjacking & Frame embedding
   {
     key: "X-Frame-Options",
     value: "DENY",
   },
-  // 2. Prevent MIME-Type Sniffing
+  // 3. Prevent MIME-Type Sniffing
   {
     key: "X-Content-Type-Options",
     value: "nosniff",
   },
-  // 3. Control Referrer Leakage
+  // 4. Control Referrer Leakage
   {
     key: "Referrer-Policy",
     value: "strict-origin-when-cross-origin",
   },
-  // 4. Disable Unnecessary Hardware Sensors & APIs
+  // 5. Disable Unnecessary Hardware Sensors & APIs
   {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), payment=()",
   },
-  // 5. Strict Content Security Policy (CSP)
+  // 6. Strict Content Security Policy (CSP) with GA4 & WhatsApp allowlist
   {
     key: "Content-Security-Policy",
     value: [
       "default-src 'self';",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://api.whatsapp.com;",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://api.whatsapp.com https://www.googletagmanager.com https://www.google-analytics.com;",
       "style-src 'self' 'unsafe-inline';",
-      "img-src 'self' data: https: blob:;",
+      "img-src 'self' data: https: blob: https://www.google-analytics.com https://www.googletagmanager.com;",
       "font-src 'self' data:;",
-      "connect-src 'self' https://api.whatsapp.com;",
+      "connect-src 'self' https://api.whatsapp.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com;",
+      "object-src 'none';",
       "frame-ancestors 'none';",
       "base-uri 'self';",
       "form-action 'self' https://api.whatsapp.com;",
+      "upgrade-insecure-requests;",
     ].join(" "),
   },
-  // 6. Cross-Domain Policy
+  // 7. Cross-Domain Policy
   {
     key: "X-Permitted-Cross-Domain-Policies",
     value: "none",
@@ -44,6 +51,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   transpilePackages: ["three", "@react-three/fiber", "@react-three/drei"],
   turbopack: {
     root: process.cwd(),

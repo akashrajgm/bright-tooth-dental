@@ -45,7 +45,7 @@ export const FAQS: FAQItem[] = [
     category: "Hours & Availability",
     question: "Is Bright Tooth Dental Care open on Sundays and weekends?",
     answer:
-      "Yes, Bright Tooth is open all 7 days a week, Monday through Sunday, from 9:00 AM to 9:00 PM. This allows working professionals, students, and families to visit at convenient times without missing work or school.",
+      "Yes, Bright Tooth is open all 7 days a week: Monday through Saturday from 9:00 AM to 9:00 PM, and Sunday from 10:30 AM to 2:00 PM. This allows working professionals, students, and families to visit at convenient times without missing work or school.",
   },
   {
     category: "Pricing & Payment",

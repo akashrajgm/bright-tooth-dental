@@ -15,7 +15,7 @@ const DOCTORS = [
     avatarGrad: "from-[#7AB2B1] via-[#088395] to-[#09637E]",
     accentColor:"#09637E",
     slideFrom:  -70,
-    image:      "/dr_devika.png",
+    image:      "/dr_devika.webp",
   },
   {
     name:       "Dr. Shadakshari",

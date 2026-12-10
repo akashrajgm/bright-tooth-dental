@@ -13,7 +13,7 @@ const SERVICES = [
     benefit:   "Single-session relief · Gentle anesthesia",
     iconColor: "text-[#09637E]",
     iconBg:    "bg-[#EBF5F7]",
-    image:     "/service_root_canal.png",
+    image:     "/service_root_canal.webp",
   },
   {
     icon:      Crown,
@@ -23,7 +23,7 @@ const SERVICES = [
     benefit:   "Custom shade match · Break-resistant",
     iconColor: "text-[#09637E]",
     iconBg:    "bg-[#EBF5F7]",
-    image:     "/service_restoration.png",
+    image:     "/service_restoration.webp",
   },
   {
     icon:      Smile,
@@ -33,7 +33,7 @@ const SERVICES = [
     benefit:   "Tear-free visits · Friendly team",
     iconColor: "text-[#088395]",
     iconBg:    "bg-[#EBF5F7]",
-    image:     "/treatment.png",
+    image:     "/treatment.webp",
   },
   {
     icon:      HeartHandshake,
@@ -43,7 +43,7 @@ const SERVICES = [
     benefit:   "Gentle Care · Minimal downtime",
     iconColor: "text-[#09637E]",
     iconBg:    "bg-[#EBF5F7]",
-    image:     "/service_extraction.png",
+    image:     "/service_extraction.webp",
   },
   {
     icon:      ShieldCheck,
@@ -53,7 +53,7 @@ const SERVICES = [
     benefit:   "Natural appearance · Personalized plan",
     iconColor: "text-[#088395]",
     iconBg:    "bg-[#EBF5F7]",
-    image:     "/diagnostic.png",
+    image:     "/diagnostic.webp",
   },
 ];
 

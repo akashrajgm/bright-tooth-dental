@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useSyncExternalStore, useCallback } from "react";
+import { useState, useSyncExternalStore, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   MessageSquare, User, ChevronDown, Calendar, Check,
   Sparkles, Clock, Star,
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 const emptySubscribe = () => () => {};
 
@@ -58,36 +59,72 @@ export default function WhatsAppBooking() {
   const [selectedTime, setSelectedTime] = useState("");
   const [submitting,   setSubmitting]   = useState(false);
   const [submitted,    setSubmitted]    = useState(false);
+  const [honeypot,     setHoneypot]     = useState("");
+  const [errorMsg,     setErrorMsg]     = useState("");
+  const loadedAtRef                     = useRef<number>(Date.now());
   const [days]                          = useState<ReturnType<typeof getNext7Days>>(getNext7Days);
 
-  const isValid = name.trim() && service && selectedDay !== null && selectedTime;
+  const isValid = name.trim().length >= 2 && service && selectedDay !== null && selectedTime;
 
   const handleSubmit = useCallback(async () => {
     if (!isValid || submitting) return;
+    setErrorMsg("");
     setSubmitting(true);
 
-    const dateStr  = days[selectedDay!]?.full ?? "";
-    const message  = encodeURIComponent(
-      `Hello! I'd like to book an appointment at Bright Tooth Dental Care.\n\n` +
-      `👤 Name: ${name.trim()}\n` +
-      `🦷 Treatment: ${service}\n` +
-      `📅 Date: ${dateStr}\n` +
-      `⏰ Time: ${selectedTime}\n\n` +
-      `Please confirm my slot. Thank you!`
-    );
+    const dateStr = days[selectedDay!]?.full ?? "";
 
-    await fireConfetti();
-    setSubmitted(true);
-
-    setTimeout(() => {
-      const whatsappUrl = `https://api.whatsapp.com/send?phone=917892520522&text=${message}`;
-      const win = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-      if (win) {
-        win.opener = null;
+    try {
+      const res = await fetch("/api/booking/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          service,
+          date: dateStr,
+          time: selectedTime,
+          company: honeypot,
+          loadedAt: loadedAtRef.current,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) {
+        setErrorMsg(data?.error || "Unable to verify booking details. Please try again.");
+        setSubmitting(false);
+        return;
       }
+
+      const safeName = data.sanitized?.name || name.trim();
+      const message = encodeURIComponent(
+        `Hello! I'd like to book an appointment at Bright Tooth Dental Care.\n\n` +
+        `👤 Name: ${safeName}\n` +
+        `🦷 Treatment: ${service}\n` +
+        `📅 Date: ${dateStr}\n` +
+        `⏰ Time: ${selectedTime}\n\n` +
+        `Please confirm my slot. Thank you!`
+      );
+
+      trackEvent("booking_form_submit", {
+        service,
+        date: dateStr,
+        time: selectedTime,
+      });
+
+      await fireConfetti();
+      setSubmitted(true);
+
+      setTimeout(() => {
+        const whatsappUrl = `https://api.whatsapp.com/send?phone=917892520522&text=${message}`;
+        const win = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        if (win) {
+          win.opener = null;
+        }
+        setTimeout(() => setSubmitting(false), 3000);
+      }, 900);
+    } catch {
+      setErrorMsg("Network error. Please check your connection or call +91 78925 20522.");
       setSubmitting(false);
-    }, 900);
-  }, [isValid, submitting, name, service, selectedDay, selectedTime, days]);
+    }
+  }, [isValid, submitting, name, service, selectedDay, selectedTime, days, honeypot]);
 
   if (!mounted) return null;
 
@@ -127,6 +164,19 @@ export default function WhatsAppBooking() {
           }}
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Honeypot anti-spam trap (hidden from real users) */}
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="company-field">Company</label>
+              <input
+                id="company-field"
+                type="text"
+                name="company"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
 
             {/* ── Patient Name ─────────────────────────────── */}
             <div className="md:col-span-2">
@@ -252,6 +302,15 @@ export default function WhatsAppBooking() {
               </div>
             </div>
           </div>
+
+          {errorMsg && (
+            <div
+              role="alert"
+              className="mt-6 px-4 py-3 rounded-xl bg-red-500/15 border border-red-400/40 text-red-100 text-xs sm:text-sm font-medium text-center"
+            >
+              {errorMsg}
+            </div>
+          )}
 
           {/* ── Submit Button ───────────────────────────────── */}
           <motion.button
