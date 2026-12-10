@@ -86,23 +86,42 @@ export default function CreatorSignature() {
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
             role="dialog"
             aria-label="Website Creator Credit"
-            className="absolute bottom-full right-0 mb-3 w-72 sm:w-80 rounded-2xl p-5 border border-[#31AAA9]/35 shadow-2xl z-50 text-left"
+            className="absolute bottom-full right-0 mb-3 w-72 sm:w-80 rounded-2xl p-5 border border-[#F8E0A4]/30 shadow-2xl z-50 text-left overflow-hidden"
             style={{
-              background: "#000000",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.75), 0 0 24px rgba(49, 170, 169, 0.16)",
+              background:
+                "linear-gradient(135deg, #240909 0%, #08090a 50%, #072222 100%)",
+              boxShadow:
+                "0 24px 60px rgba(0, 0, 0, 0.8), 0 0 28px rgba(49, 170, 169, 0.18)",
             }}
           >
+            {/* Tactile Film-Grain & Subtle Dot Texture Overlay */}
+            <div
+              className="absolute inset-0 pointer-events-none opacity-[0.18] mix-blend-overlay"
+              style={{
+                backgroundImage:
+                  `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+              }}
+            />
+            <div
+              className="absolute inset-0 pointer-events-none opacity-[0.07]"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle, #F8E0A4 1px, transparent 1px)",
+                backgroundSize: "14px 14px",
+              }}
+            />
+
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close creator card"
-              className="absolute top-3.5 right-3.5 w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
+              className="absolute top-3.5 right-3.5 z-10 w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
 
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#A82020] text-[#F8E0A4] font-serif font-bold text-base shadow-md">
+            <div className="relative z-10 flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#A82020] text-[#F8E0A4] font-serif font-bold text-base shadow-lg border border-[#F8E0A4]/25">
                 AR
               </div>
               <div>
@@ -115,7 +134,7 @@ export default function CreatorSignature() {
               </div>
             </div>
 
-            <p className="text-xs text-white leading-relaxed">
+            <p className="relative z-10 text-xs text-white leading-relaxed">
               Designed and built for Bright Tooth Multispeciality Dental Care.
             </p>
           </motion.div>
@@ -136,8 +155,8 @@ export default function CreatorSignature() {
         aria-label="Website crafted by Akash Raj — click for creator details"
         className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border transition-all duration-300 cursor-pointer group focus:outline-none ${
           active
-            ? "border-[#F5C46B]/65 bg-[#E65747]/15 shadow-[0_0_20px_rgba(245,196,107,0.3)]"
-            : "border-transparent hover:border-[#F5C46B]/45"
+            ? "border-[#F8E0A4]/55 bg-gradient-to-r from-[#A82020]/30 via-black/40 to-[#31AAA9]/25 shadow-[0_0_20px_rgba(49,170,169,0.28)]"
+            : "border-transparent hover:border-[#F8E0A4]/40"
         }`}
       >
         <AnimatePresence>
@@ -147,18 +166,22 @@ export default function CreatorSignature() {
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               exit={{ opacity: 0, scale: 0.5 }}
               transition={{ duration: 0.2 }}
-              className="text-[#F5C46B]"
+              className="text-[#F8E0A4]"
             >
               <Sparkles className="w-3.5 h-3.5" />
             </motion.span>
           )}
         </AnimatePresence>
 
-        <span className="text-[11px] text-white/45 group-hover:text-white/85 transition-colors">
+        <span
+          className={`text-[11px] transition-colors duration-300 ${
+            active ? "text-white font-medium" : "text-white/45 group-hover:text-white"
+          }`}
+        >
           Crafted by
         </span>
 
-        {/* Signature styling with custom #FAEB95 / #F5C46B / #E65747 / #90DCCA */}
+        {/* Signature styling with #F8E0A4 / #31AAA9 / #A82020 mixed gradient */}
         <span className="relative inline-block pb-0.5">
           <span
             className="font-serif italic text-[14px] font-bold tracking-wide transition-all duration-300"
@@ -166,12 +189,12 @@ export default function CreatorSignature() {
               active
                 ? {
                     backgroundImage:
-                      "linear-gradient(105deg, #FAEB95 0%, #F5C46B 45%, #E65747 100%)",
+                      "linear-gradient(105deg, #F8E0A4 0%, #31AAA9 52%, #A82020 100%)",
                     WebkitBackgroundClip: "text",
                     backgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     color: "transparent",
-                    filter: "drop-shadow(0 0 8px rgba(245, 196, 107, 0.45))",
+                    filter: "drop-shadow(0 0 8px rgba(248, 224, 164, 0.35))",
                   }
                 : {
                     color: "rgba(255, 255, 255, 0.72)",
@@ -201,10 +224,9 @@ export default function CreatorSignature() {
             />
             <defs>
               <linearGradient id="sigGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#E65747" />
-                <stop offset="40%" stopColor="#F5C46B" />
-                <stop offset="70%" stopColor="#FAEB95" />
-                <stop offset="100%" stopColor="#90DCCA" />
+                <stop offset="0%" stopColor="#A82020" />
+                <stop offset="50%" stopColor="#F8E0A4" />
+                <stop offset="100%" stopColor="#31AAA9" />
               </linearGradient>
             </defs>
           </svg>
