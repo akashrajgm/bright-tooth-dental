@@ -86,17 +86,34 @@ export default function CreatorSignature() {
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
             role="dialog"
             aria-label="Website Creator Credit"
-            className="absolute bottom-full right-0 mb-3 w-72 sm:w-80 rounded-2xl p-5 border border-[#F8E0A4]/30 shadow-2xl z-50 text-left overflow-hidden"
+            className="absolute bottom-full right-0 mb-3 w-76 sm:w-84 rounded-2xl p-5 border border-[#F8E0A4]/35 shadow-2xl z-50 text-left overflow-hidden bg-[#060708]"
             style={{
-              background:
-                "linear-gradient(135deg, #240909 0%, #08090a 50%, #072222 100%)",
               boxShadow:
-                "0 24px 60px rgba(0, 0, 0, 0.8), 0 0 28px rgba(49, 170, 169, 0.18)",
+                "0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(49, 170, 169, 0.2)",
             }}
           >
+            {/* Animated Multi-Color Dark Gradient Backdrop */}
+            <motion.div
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "linear-gradient(125deg, #420B0B 0%, #070809 28%, #2E2311 52%, #072929 76%, #420B0B 100%)",
+                backgroundSize: "260% 260%",
+              }}
+              animate={{
+                backgroundPosition: ["0% 20%", "100% 80%", "50% 100%", "0% 20%"],
+              }}
+              transition={{
+                duration: 9,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+
             {/* Tactile Film-Grain & Subtle Dot Texture Overlay */}
             <div
-              className="absolute inset-0 pointer-events-none opacity-[0.18] mix-blend-overlay"
+              className="absolute inset-0 pointer-events-none opacity-[0.22] mix-blend-overlay"
               style={{
                 backgroundImage:
                   `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
@@ -120,15 +137,30 @@ export default function CreatorSignature() {
               <X className="w-3.5 h-3.5" />
             </button>
 
-            <div className="relative z-10 flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#A82020] text-[#F8E0A4] font-serif font-bold text-base shadow-lg border border-[#F8E0A4]/25">
-                AR
+            <div className="relative z-10 flex items-center gap-3.5 mb-3.5">
+              {/* Bold & Stylish AR Monogram Emblem */}
+              <div
+                className="relative w-12 h-12 rounded-2xl flex items-center justify-center bg-[#A82020] text-[#F8E0A4] shadow-xl border-2 border-[#F8E0A4]/50 overflow-hidden flex-shrink-0"
+                style={{
+                  boxShadow: "0 8px 20px rgba(168, 32, 32, 0.45), inset 0 1px 1px rgba(248, 224, 164, 0.35)",
+                }}
+              >
+                <div
+                  className="absolute inset-0 pointer-events-none opacity-25"
+                  style={{
+                    background: "linear-gradient(135deg, #F8E0A4 0%, transparent 55%)",
+                  }}
+                />
+                <span className="relative font-serif font-black text-xl tracking-tighter leading-none drop-shadow-sm">
+                  AR
+                </span>
               </div>
+
               <div>
-                <span className="font-serif text-base font-bold tracking-wide text-[#31AAA9] block leading-tight">
+                <span className="font-serif text-xl sm:text-2xl font-extrabold tracking-wide text-[#31AAA9] block leading-none">
                   Akash Raj
                 </span>
-                <p className="text-[11px] font-medium text-[#F8E0A4] mt-0.5">
+                <p className="text-[11px] font-semibold text-[#F8E0A4] mt-1.5 tracking-wide">
                   Web Design &amp; Development
                 </p>
               </div>
@@ -184,7 +216,7 @@ export default function CreatorSignature() {
         {/* Signature styling with #F8E0A4 / #31AAA9 / #A82020 mixed gradient */}
         <span className="relative inline-block pb-0.5">
           <span
-            className="font-serif italic text-[14px] font-bold tracking-wide transition-all duration-300"
+            className="font-serif italic text-[15px] font-extrabold tracking-wide transition-all duration-300"
             style={
               active
                 ? {
