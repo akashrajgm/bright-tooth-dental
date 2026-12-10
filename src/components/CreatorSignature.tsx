@@ -113,12 +113,9 @@ export default function CreatorSignature() {
                 AR
               </div>
               <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-serif text-base font-bold tracking-wide text-[#FAEB95]">
-                    Akash Raj
-                  </span>
-                  <Sparkles className="w-3.5 h-3.5 text-[#F5C46B]" />
-                </div>
+                <span className="font-serif text-base font-bold tracking-wide text-[#FAEB95] block leading-tight">
+                  Akash Raj
+                </span>
                 <p className="text-[11px] font-medium text-[#90DCCA]">
                   Web Design &amp; Development
                 </p>
