@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
-import { Sparkles, ExternalLink, X, Code2 } from "lucide-react";
+import { Sparkles, X, Award } from "lucide-react";
 
 export default function CreatorSignature() {
   const [hovered, setHovered] = useState(false);
@@ -65,7 +65,7 @@ export default function CreatorSignature() {
           startVelocity: 26,
           scalar: 0.75,
           origin: { x: originX, y: originY },
-          colors: ["#7AB2B1", "#088395", "#fbbf24", "#ffffff"],
+          colors: ["#FFD166", "#FF6B9D", "#C084FC", "#ffffff"],
           disableForReducedMotion: true,
         });
       } catch {}
@@ -84,12 +84,12 @@ export default function CreatorSignature() {
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
             role="dialog"
             aria-label="Website Creator Credit"
-            className="absolute bottom-full right-0 mb-3 w-72 sm:w-80 rounded-2xl p-5 border border-[#7AB2B1]/40 shadow-2xl z-50 text-left"
+            className="absolute bottom-full right-0 mb-3 w-72 sm:w-80 rounded-2xl p-5 border border-amber-300/45 shadow-2xl z-50 text-left"
             style={{
-              background: "linear-gradient(155deg, rgba(10, 37, 51, 0.98) 0%, rgba(9, 99, 126, 0.95) 100%)",
+              background: "linear-gradient(145deg, rgba(24, 18, 43, 0.97) 0%, rgba(45, 22, 58, 0.96) 100%)",
               backdropFilter: "blur(18px)",
               WebkitBackdropFilter: "blur(18px)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(122, 178, 177, 0.2)",
+              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(255, 107, 157, 0.25)",
             }}
           >
             <button
@@ -102,7 +102,12 @@ export default function CreatorSignature() {
             </button>
 
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#7AB2B1] to-[#088395] flex items-center justify-center text-[#0A2533] font-serif font-bold text-base shadow-md">
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center text-[#18122B] font-serif font-bold text-base shadow-lg"
+                style={{
+                  background: "linear-gradient(135deg, #FFD166 0%, #FF6B9D 55%, #C084FC 100%)",
+                }}
+              >
                 AR
               </div>
               <div>
@@ -112,7 +117,7 @@ export default function CreatorSignature() {
                   </span>
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                 </div>
-                <p className="text-[11px] font-medium text-[#7AB2B1]">
+                <p className="text-[11px] font-medium text-amber-200/90">
                   Full-Stack &amp; AI Experience Architect
                 </p>
               </div>
@@ -122,18 +127,10 @@ export default function CreatorSignature() {
               Designed &amp; engineered with zero-trust security, Next.js speed, and conversion-first dental UX.
             </p>
 
-            <a
-              href="https://github.com/akashrajgm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-[#7AB2B1]/40 text-white font-semibold text-xs flex items-center justify-between transition-all duration-200 group"
-            >
-              <span className="flex items-center gap-2">
-                <Code2 className="w-3.5 h-3.5 text-[#7AB2B1]" />
-                View Akash Raj on GitHub
-              </span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#7AB2B1] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
+            <div className="w-full py-2.5 px-3.5 rounded-xl bg-white/10 border border-amber-300/30 text-amber-100 font-semibold text-xs flex items-center justify-center gap-2">
+              <Award className="w-3.5 h-3.5 text-amber-300" />
+              <span>Bespoke Web &amp; AI Craftsmanship</span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -150,11 +147,15 @@ export default function CreatorSignature() {
         whileTap={{ scale: 0.96 }}
         aria-expanded={open}
         aria-label="Website crafted by Akash Raj — click for creator details"
-        className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-transparent hover:border-[#7AB2B1]/40 hover:bg-white/5 transition-colors duration-300 cursor-pointer group focus:outline-none"
+        className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border transition-all duration-300 cursor-pointer group focus:outline-none ${
+          hovered || open
+            ? "border-amber-300/70 bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-purple-500/20 shadow-[0_0_24px_rgba(255,107,157,0.4)]"
+            : "border-transparent hover:border-amber-300/50"
+        }`}
       >
         {/* Subtle floating sparkle on hover */}
         <AnimatePresence>
-          {hovered && (
+          {(hovered || open) && (
             <motion.span
               initial={{ opacity: 0, scale: 0.5, rotate: -20 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -162,27 +163,29 @@ export default function CreatorSignature() {
               transition={{ duration: 0.2 }}
               className="text-amber-300"
             >
-              <Sparkles className="w-3 h-3" />
+              <Sparkles className="w-3.5 h-3.5" />
             </motion.span>
           )}
         </AnimatePresence>
 
-        <span className="text-[11px] text-white/45 group-hover:text-white/75 transition-colors">
+        <span className="text-[11px] text-white/45 group-hover:text-white/85 transition-colors">
           Crafted by
         </span>
 
-        {/* Unique signature styling + liquid shimmer on hover */}
+        {/* Unique signature styling + high-contrast Gold → Rose → Violet highlight */}
         <span className="relative inline-block pb-0.5">
           <span
-            className="font-serif italic text-[13px] font-semibold tracking-wide transition-all duration-500 bg-clip-text"
+            className="font-serif italic text-[14px] font-bold tracking-wide transition-all duration-300"
             style={
               hovered || open
                 ? {
                     backgroundImage:
-                      "linear-gradient(110deg, #7AB2B1 0%, #ffffff 35%, #fbbf24 65%, #7AB2B1 100%)",
-                    backgroundSize: "200% auto",
-                    color: "transparent",
+                      "linear-gradient(105deg, #FFD166 0%, #FF6B9D 50%, #C084FC 100%)",
                     WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    color: "transparent",
+                    filter: "drop-shadow(0 0 10px rgba(255, 209, 102, 0.55))",
                   }
                 : {
                     color: "rgba(255, 255, 255, 0.72)",
@@ -201,20 +204,20 @@ export default function CreatorSignature() {
             <motion.path
               d="M2 8 C 28 2, 65 11, 118 4"
               stroke="url(#sigGrad)"
-              strokeWidth="1.6"
+              strokeWidth="2"
               strokeLinecap="round"
               initial={{ pathLength: 0, opacity: 0 }}
               animate={{
                 pathLength: hovered || open ? 1 : 0,
                 opacity: hovered || open ? 1 : 0,
               }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
             />
             <defs>
               <linearGradient id="sigGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#7AB2B1" />
-                <stop offset="50%" stopColor="#fbbf24" />
-                <stop offset="100%" stopColor="#ffffff" />
+                <stop offset="0%" stopColor="#FFD166" />
+                <stop offset="50%" stopColor="#FF6B9D" />
+                <stop offset="100%" stopColor="#C084FC" />
               </linearGradient>
             </defs>
           </svg>

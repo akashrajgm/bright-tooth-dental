@@ -1,6 +1,5 @@
 /* TEAM */
 Architect & Developer: Akash Raj
-GitHub: https://github.com/akashrajgm
 
 /* CLINIC */
 Practice: Bright Tooth Multispeciality Dental Care
