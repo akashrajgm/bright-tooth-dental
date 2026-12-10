@@ -38,7 +38,7 @@ export default function CreatorSignature() {
     setStage("hello");
     const timer = setTimeout(() => {
       setStage("reveal");
-    }, 1550);
+    }, 1950);
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -77,7 +77,7 @@ export default function CreatorSignature() {
   };
 
   const active = hovered || open;
-  const helloLetters = ["H", "e", "l", "l", "o", "."];
+  const nameLetters = ["A", "k", "a", "s", "h", "\u00A0", "R", "a", "j"];
 
   return (
     <div className="relative inline-flex items-center">
@@ -127,7 +127,7 @@ export default function CreatorSignature() {
                 >
                   <AnimatePresence mode="wait">
                     {stage === "hello" ? (
-                      /* ── Stage 1: Apple-style "Hello." in Site Serif Font ── */
+                      /* ── Stage 1: Apple-style Cursive "Akash Raj" Letter-by-Letter Reveal ── */
                       <motion.div
                         key="hello-stage"
                         initial={{ opacity: 0, scale: 0.94 }}
@@ -136,37 +136,70 @@ export default function CreatorSignature() {
                         transition={{ duration: 0.45, ease: "easeOut" }}
                         className="flex flex-col items-center"
                       >
-                        <div className="flex items-baseline justify-center overflow-hidden py-2">
-                          {helloLetters.map((char, idx) => (
+                        <div
+                          className="flex items-baseline justify-center py-4 px-2"
+                          style={{
+                            fontFamily:
+                              "'Snell Roundhand', 'Apple Chancery', 'Brush Script MT', 'Segoe Script', cursive",
+                          }}
+                        >
+                          {nameLetters.map((char, idx) => (
                             <motion.span
                               key={idx}
-                              initial={{ opacity: 0, y: 36, filter: "blur(8px)" }}
-                              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                              initial={{
+                                opacity: 0,
+                                y: 24,
+                                scale: 0.85,
+                                filter: "blur(8px)",
+                              }}
+                              animate={{
+                                opacity: 1,
+                                y: 0,
+                                scale: 1,
+                                filter: "blur(0px)",
+                              }}
                               transition={{
-                                duration: 0.45,
-                                delay: idx * 0.09,
+                                duration: 0.42,
+                                delay: idx * 0.11,
                                 ease: [0.22, 1, 0.36, 1],
                               }}
-                              className={`font-serif text-6xl sm:text-7xl md:text-8xl font-bold tracking-tight ${
-                                char === "." ? "text-[#31AAA9]" : "text-white"
-                              }`}
+                              className="text-5xl sm:text-7xl md:text-8xl font-normal text-white tracking-normal inline-block"
+                              style={{
+                                textShadow: "0 0 28px rgba(255, 255, 255, 0.25)",
+                              }}
                             >
                               {char}
                             </motion.span>
                           ))}
                         </div>
 
-                        {/* Subtle animated accent line under Hello. */}
-                        <motion.div
-                          initial={{ scaleX: 0, opacity: 0 }}
-                          animate={{ scaleX: 1, opacity: 1 }}
-                          transition={{ delay: 0.45, duration: 0.65, ease: "easeOut" }}
-                          className="h-0.5 w-28 sm:w-36 mt-2 rounded-full origin-center"
-                          style={{
-                            background:
-                              "linear-gradient(90deg, #A82020 0%, #F8E0A4 50%, #31AAA9 100%)",
-                          }}
-                        />
+                        {/* Flowing calligraphic pen flourish underneath */}
+                        <svg
+                          viewBox="0 0 260 18"
+                          fill="none"
+                          className="w-48 sm:w-64 h-4 -mt-1 overflow-visible"
+                        >
+                          <motion.path
+                            d="M4 12 C 65 2, 175 18, 256 6"
+                            stroke="url(#welcomePenGrad)"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            initial={{ pathLength: 0, opacity: 0 }}
+                            animate={{ pathLength: 1, opacity: 1 }}
+                            transition={{
+                              delay: 0.75,
+                              duration: 0.85,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                          />
+                          <defs>
+                            <linearGradient id="welcomePenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                              <stop offset="0%" stopColor="#A82020" />
+                              <stop offset="50%" stopColor="#F8E0A4" />
+                              <stop offset="100%" stopColor="#31AAA9" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
                       </motion.div>
                     ) : (
                       /* ── Stage 2: Clean Studio Reveal ── */
