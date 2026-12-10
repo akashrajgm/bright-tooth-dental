@@ -120,17 +120,17 @@ export default function CreatorSignature() {
                   <X className="w-5 h-5" />
                 </motion.button>
 
-                {/* Single Unified Scene: Cursive "Akash Raj" stays on screen while logo & text reveal below */}
-                <motion.div
-                  layout
+                {/* Single Unified Scene: GPU-only transform, zero layout-shift glitch */}
+                <div
                   onClick={(e) => e.stopPropagation()}
                   className="relative w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center px-3"
                 >
-                  {/* 1. Cursive "Akash Raj" Letter-by-Letter */}
+                  {/* 1. Cursive "Akash Raj" starts dead-center (y: 76), then glides smoothly up */}
                   <motion.div
-                    layout
-                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex flex-col items-center"
+                    initial={{ y: 76 }}
+                    animate={{ y: showDetails ? 0 : 76 }}
+                    transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex flex-col items-center will-change-transform"
                   >
                     <div
                       className="flex items-baseline justify-center py-2"
@@ -144,9 +144,9 @@ export default function CreatorSignature() {
                           key={idx}
                           initial={{
                             opacity: 0,
-                            y: 24,
-                            scale: 0.85,
-                            filter: "blur(8px)",
+                            y: 22,
+                            scale: 0.88,
+                            filter: "blur(6px)",
                           }}
                           animate={{
                             opacity: 1,
@@ -184,7 +184,7 @@ export default function CreatorSignature() {
                         animate={{ pathLength: 1, opacity: 1 }}
                         transition={{
                           delay: 0.7,
-                          duration: 0.75,
+                          duration: 0.7,
                           ease: [0.22, 1, 0.36, 1],
                         }}
                       />
@@ -198,46 +198,48 @@ export default function CreatorSignature() {
                     </svg>
                   </motion.div>
 
-                  {/* 2. Details & Clean Monogram Logo Revealed Below the Same Name */}
-                  <AnimatePresence>
-                    {showDetails && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 22 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                        className="mt-7 flex flex-col items-center"
-                      >
-                        {/* Clean Minimal Frosted-Glass AR Logo */}
-                        <motion.div
-                          initial={{ scale: 0.8, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          transition={{ delay: 0.08, type: "spring", stiffness: 260, damping: 20 }}
-                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center bg-white/10 border border-white/30 text-white shadow-xl mb-4 backdrop-blur-md"
-                          style={{
-                            boxShadow: "0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25)",
-                          }}
-                        >
-                          <span className="font-serif font-black text-xl sm:text-2xl tracking-tighter text-white">
-                            AR
-                          </span>
-                        </motion.div>
+                  {/* 2. Details & AR Logo always mounted (no height jump), fade/slide in smoothly */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={
+                      showDetails
+                        ? { opacity: 1, y: 0 }
+                        : { opacity: 0, y: 24 }
+                    }
+                    transition={{
+                      duration: 0.65,
+                      delay: showDetails ? 0.14 : 0,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className={`mt-7 flex flex-col items-center will-change-transform ${
+                      showDetails ? "pointer-events-auto" : "pointer-events-none"
+                    }`}
+                  >
+                    {/* Clean Minimal Frosted-Glass AR Logo */}
+                    <div
+                      className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center bg-white/10 border border-white/30 text-white shadow-xl mb-4 backdrop-blur-md"
+                      style={{
+                        boxShadow: "0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25)",
+                      }}
+                    >
+                      <span className="font-serif font-black text-xl sm:text-2xl tracking-tighter text-white">
+                        AR
+                      </span>
+                    </div>
 
-                        <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.24em] text-[#31AAA9]">
-                          Web Design &amp; Development
-                        </p>
+                    <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.24em] text-[#31AAA9]">
+                      Web Design &amp; Development
+                    </p>
 
-                        <p className="text-sm sm:text-base text-white/90 font-light max-w-md leading-relaxed mt-3">
-                          Designed and built for{" "}
-                          <span className="text-white font-medium">
-                            Bright Tooth Multispeciality Dental Care
-                          </span>
-                          .
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                    <p className="text-sm sm:text-base text-white/90 font-light max-w-md leading-relaxed mt-3">
+                      Designed and built for{" "}
+                      <span className="text-white font-medium">
+                        Bright Tooth Multispeciality Dental Care
+                      </span>
+                      .
+                    </p>
+                  </motion.div>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>,
