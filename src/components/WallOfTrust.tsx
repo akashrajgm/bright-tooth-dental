@@ -147,13 +147,6 @@ export default function WallOfTrust() {
         </motion.div>
       </div>
 
-      {/* Touch/Hover instruction pill */}
-      <div className="text-center mt-3 relative z-10">
-        <span className="text-[11px] text-brand-navy/50 font-medium">
-          (Smooth continuous loop • Touch or hover any review to pause & read)
-        </span>
-      </div>
-
       {/* ── Trust Stats Strip ─────────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 mt-16 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
