@@ -10,7 +10,7 @@ const DOCTORS = [
     initials: "DH",
     accentColor: "from-brand-teal to-brand-cyan",
     glowColor: "shadow-brand-teal/30",
-    specialties: ["Aesthetic Dentistry", "Laser Cavity Fillings", "Teeth Polishing"],
+    specialties: ["Aesthetic Dentistry", "Tooth-Colored Fillings", "Teeth Polishing"],
     credentials: "BDS – Cosmetic & Restorative Dentistry",
     quote:
       "\"My philosophy is simple — your comfort is our priority. Every patient deserves a gentle, beautiful smile.\"",
@@ -23,7 +23,7 @@ const DOCTORS = [
     accentColor: "from-brand-cyan to-emerald-400",
     glowColor: "shadow-brand-cyan/30",
     specialties: ["Root Canal Therapy", "Oral Surgery", "Restorative Dentistry"],
-    credentials: "BDS, MDS – Oral & Maxillofacial Surgery",
+    credentials: "BDS – Root Canal Specialist",
     quote:
       "\"Precision and empathy are the twin pillars of exceptional dental care. I strive to deliver both.\"",
     direction: "right" as const,

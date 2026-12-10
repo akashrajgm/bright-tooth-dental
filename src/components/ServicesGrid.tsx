@@ -2,28 +2,18 @@
 
 import { motion, useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
-import { Microscope, Sparkles, Crown, HeartHandshake, Smile, ShieldCheck, ArrowRight } from "lucide-react";
+import { ShieldCheck, Crown, HeartHandshake, Smile, Sparkles, ArrowRight } from "lucide-react";
 
 const SERVICES = [
   {
-    icon:      Microscope,
-    title:     "Painless, Microscope Root Canal",
-    desc:      "Fast, comfortable relief from severe toothache in a single relaxing session with modern gentle anesthesia and digital microscopic precision.",
+    icon:      Sparkles,
+    title:     "Painless Root Canal Treatment",
+    desc:      "Fast, comfortable relief from severe toothache in a single relaxing session with modern gentle anesthesia.",
     tag:       "Painless Relief",
-    benefit:   "Microscope precision · Gentle anesthesia",
+    benefit:   "Single-session relief · Gentle anesthesia",
     iconColor: "text-[#09637E]",
     iconBg:    "bg-[#EBF5F7]",
     image:     "/service_root_canal.png",
-  },
-  {
-    icon:      Sparkles,
-    title:     "Needle-Free Laser Fillings & Diamond Polish",
-    desc:      "Repair cavities and refresh your smile with zero needle discomfort, clean laser technology, no vibration, and a mirror-smooth teeth polish finish.",
-    tag:       "Needle-Free Tech",
-    benefit:   "Single-visit care · Smooth finish",
-    iconColor: "text-[#088395]",
-    iconBg:    "bg-[#EBF5F7]",
-    image:     "/service_cosmetic.png",
   },
   {
     icon:      Crown,
@@ -47,10 +37,10 @@ const SERVICES = [
   },
   {
     icon:      HeartHandshake,
-    title:     "Comfort Wisdom Tooth & Oral Surgery",
-    desc:      "Ultra-gentle oral surgery and wisdom tooth removal by specialist maxillofacial surgeons with complete pain management and fast recovery support.",
+    title:     "Comfort Wisdom Tooth & Extractions",
+    desc:      "Ultra-gentle wisdom tooth removal and extractions with complete pain management and fast recovery support.",
     tag:       "Specialist Care",
-    benefit:   "MDS Oral Surgeon · Minimal downtime",
+    benefit:   "Gentle Care · Minimal downtime",
     iconColor: "text-[#09637E]",
     iconBg:    "bg-[#EBF5F7]",
     image:     "/service_extraction.png",

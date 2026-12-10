@@ -39,7 +39,7 @@ export const FAQS: FAQItem[] = [
     category: "Specialized Services",
     question: "What dental treatments are offered at your multispecialty clinic?",
     answer:
-      "We provide end-to-end dental solutions: Painless Root Canal Therapy, Needle-Free Laser Cavity Fillings, Teeth Whitening & Diamond Polishing, Pediatric Dental Care for Children, Orthodontic Braces & Aligners, Zirconia Dental Crowns & Bridges, and Gentle Extractions.",
+      "We provide end-to-end dental solutions: Painless Root Canal Treatment, Tooth-Colored Cavity Fillings, Teeth Whitening & Polishing, Pediatric Dental Care for Children, Orthodontic Braces & Aligners, Zirconia Dental Crowns & Bridges, and Gentle Extractions.",
   },
   {
     category: "Hours & Availability",

@@ -10,8 +10,7 @@ import {
 const emptySubscribe = () => () => {};
 
 const SERVICES_LIST = [
-  "Painless Root Canal Therapy",
-  "Needle-Free Laser Cavity Filling",
+  "Painless Root Canal Treatment",
   "Teeth Polishing & Cleaning",
   "Gentle Tooth Extraction",
   "Teeth Restoration & Crowns",

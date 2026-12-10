@@ -122,8 +122,8 @@ const jsonLdStructuredData = {
       "availableService": [
         { "@type": "MedicalProcedure", "name": "Painless Root Canal Treatment" },
         { "@type": "MedicalProcedure", "name": "Dental Braces and Invisible Aligners" },
-        { "@type": "MedicalProcedure", "name": "Needle-Free Laser Cavity Fillings" },
-        { "@type": "MedicalProcedure", "name": "Teeth Whitening and Diamond Polishing" },
+        { "@type": "MedicalProcedure", "name": "Tooth-Colored Cavity Fillings" },
+        { "@type": "MedicalProcedure", "name": "Teeth Whitening and Polishing" },
         { "@type": "MedicalProcedure", "name": "Pediatric Dental Care for Children" },
         { "@type": "MedicalProcedure", "name": "Zirconia Dental Crowns and Bridges" },
         { "@type": "MedicalProcedure", "name": "Gentle Tooth Extractions" },
@@ -193,7 +193,7 @@ const jsonLdStructuredData = {
           "name": "What dental treatments are offered at your multispecialty clinic?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We provide end-to-end dental solutions: Painless Root Canal Therapy, Needle-Free Laser Cavity Fillings, Teeth Whitening & Diamond Polishing, Pediatric Dental Care for Children, Orthodontic Braces & Aligners, Zirconia Dental Crowns & Bridges, and Gentle Extractions.",
+            "text": "We provide end-to-end dental solutions: Painless Root Canal Treatment, Tooth-Colored Cavity Fillings, Teeth Whitening & Polishing, Pediatric Dental Care for Children, Orthodontic Braces & Aligners, Zirconia Dental Crowns & Bridges, and Gentle Extractions.",
           },
         },
         {
