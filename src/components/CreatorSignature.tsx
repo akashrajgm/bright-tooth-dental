@@ -1,16 +1,17 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 import { Sparkles, X } from "lucide-react";
 
 export default function CreatorSignature() {
   const [hovered, setHovered] = useState(false);
   const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState<"hello" | "reveal">("hello");
   const btnRef = useRef<HTMLButtonElement>(null);
 
-  // Magnetic pull spring values
+  // Magnetic pull spring values for footer trigger
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const springX = useSpring(mouseX, { stiffness: 260, damping: 18 });
@@ -30,40 +31,43 @@ export default function CreatorSignature() {
     mouseY.set(0);
   };
 
-  // Close popover on outside click or Escape
+  // Manage two-stage Apple-style sequence + Escape key + body scroll lock
   useEffect(() => {
     if (!open) return;
+
+    setStage("hello");
+    const timer = setTimeout(() => {
+      setStage("reveal");
+    }, 1550);
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-    const onClick = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
     window.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onClick);
+
     return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onClick);
     };
   }, [open]);
 
   const handleClick = async () => {
-    const nextState = !open;
-    setOpen(nextState);
-
-    if (nextState && btnRef.current) {
+    setOpen(true);
+    if (btnRef.current) {
       try {
         const rect = btnRef.current.getBoundingClientRect();
         const originX = (rect.left + rect.width / 2) / window.innerWidth;
         const originY = (rect.top + rect.height / 2) / window.innerHeight;
         const mod = await import("canvas-confetti");
         mod.default({
-          particleCount: 45,
-          spread: 65,
-          startVelocity: 26,
-          scalar: 0.75,
+          particleCount: 55,
+          spread: 75,
+          startVelocity: 28,
+          scalar: 0.8,
           origin: { x: originX, y: originY },
           colors: ["#A82020", "#F8E0A4", "#31AAA9", "#ffffff"],
           disableForReducedMotion: true,
@@ -73,114 +77,182 @@ export default function CreatorSignature() {
   };
 
   const active = hovered || open;
+  const helloLetters = ["H", "e", "l", "l", "o", "."];
 
   return (
-    <div ref={containerRef} className="relative inline-flex items-center">
-      {/* ── Creator Card Popover ────────────────────────────── */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            role="dialog"
-            aria-label="Website Creator Credit"
-            className="absolute bottom-full right-0 mb-3 w-76 sm:w-84 rounded-2xl p-5 border border-[#F8E0A4]/35 shadow-2xl z-50 text-left overflow-hidden bg-[#060708]"
-            style={{
-              boxShadow:
-                "0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(49, 170, 169, 0.2)",
-            }}
-          >
-            {/* Animated Multi-Color Dark Gradient Backdrop */}
-            <motion.div
-              aria-hidden="true"
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                backgroundImage:
-                  "linear-gradient(125deg, #420B0B 0%, #070809 28%, #2E2311 52%, #072929 76%, #420B0B 100%)",
-                backgroundSize: "260% 260%",
-              }}
-              animate={{
-                backgroundPosition: ["0% 20%", "100% 80%", "50% 100%", "0% 20%"],
-              }}
-              transition={{
-                duration: 9,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-
-            {/* Tactile Film-Grain & Subtle Dot Texture Overlay */}
-            <div
-              className="absolute inset-0 pointer-events-none opacity-[0.22] mix-blend-overlay"
-              style={{
-                backgroundImage:
-                  `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-              }}
-            />
-            <div
-              className="absolute inset-0 pointer-events-none opacity-[0.07]"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle, #F8E0A4 1px, transparent 1px)",
-                backgroundSize: "14px 14px",
-              }}
-            />
-
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close creator card"
-              className="absolute top-3.5 right-3.5 z-10 w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-
-            <div className="relative z-10 flex items-center gap-3.5 mb-3.5">
-              {/* Bold & Stylish AR Monogram Emblem */}
-              <div
-                className="relative w-12 h-12 rounded-2xl flex items-center justify-center bg-[#A82020] text-[#F8E0A4] shadow-xl border-2 border-[#F8E0A4]/50 overflow-hidden flex-shrink-0"
+    <div className="relative inline-flex items-center">
+      {/* ── Full-Screen Blurred Welcome Experience (Portal) ─── */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                onClick={() => setOpen(false)}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Website Creator Welcome Showcase"
+                className="fixed inset-0 z-[100] flex items-center justify-center p-6 sm:p-10 select-none"
                 style={{
-                  boxShadow: "0 8px 20px rgba(168, 32, 32, 0.45), inset 0 1px 1px rgba(248, 224, 164, 0.35)",
+                  minHeight: "100dvh",
+                  background: "rgba(5, 8, 12, 0.68)",
+                  backdropFilter: "blur(24px)",
+                  WebkitBackdropFilter: "blur(24px)",
                 }}
               >
-                <div
-                  className="absolute inset-0 pointer-events-none opacity-25"
-                  style={{
-                    background: "linear-gradient(135deg, #F8E0A4 0%, transparent 55%)",
+                {/* Close (X) Button — Top Right, Easy Mobile Tap Target */}
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ delay: 0.2, duration: 0.25 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setOpen(false);
                   }}
-                />
-                <span className="relative font-serif font-black text-xl tracking-tighter leading-none drop-shadow-sm">
-                  AR
-                </span>
-              </div>
-
-              <div>
-                <span
-                  className="font-serif text-xl sm:text-2xl font-extrabold tracking-wide text-[#31AAA9] block leading-none"
-                  style={{
-                    WebkitTextStroke: "0.5px rgba(255, 255, 255, 0.72)",
-                    textShadow:
-                      "0 0 12px rgba(255, 255, 255, 0.25), 0 1px 3px rgba(0, 0, 0, 0.9)",
-                  }}
+                  aria-label="Close welcome screen"
+                  className="fixed top-5 right-5 sm:top-8 sm:right-8 z-[110] w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition-all duration-200 cursor-pointer shadow-lg active:scale-95"
                 >
-                  Akash Raj
-                </span>
-                <p className="text-[11px] font-semibold text-[#F8E0A4] mt-1.5 tracking-wide">
-                  Web Design &amp; Development
-                </p>
-              </div>
-            </div>
+                  <X className="w-5 h-5" />
+                </motion.button>
 
-            <p className="relative z-10 text-xs text-white leading-relaxed">
-              Designed and built for Bright Tooth Multispeciality Dental Care.
-            </p>
-          </motion.div>
+                {/* Centered Responsive Stage */}
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center"
+                >
+                  <AnimatePresence mode="wait">
+                    {stage === "hello" ? (
+                      /* ── Stage 1: Apple-style "Hello." in Site Serif Font ── */
+                      <motion.div
+                        key="hello-stage"
+                        initial={{ opacity: 0, scale: 0.94 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, y: -24, scale: 0.96 }}
+                        transition={{ duration: 0.45, ease: "easeOut" }}
+                        className="flex flex-col items-center"
+                      >
+                        <div className="flex items-baseline justify-center overflow-hidden py-2">
+                          {helloLetters.map((char, idx) => (
+                            <motion.span
+                              key={idx}
+                              initial={{ opacity: 0, y: 36, filter: "blur(8px)" }}
+                              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                              transition={{
+                                duration: 0.45,
+                                delay: idx * 0.09,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className={`font-serif text-6xl sm:text-7xl md:text-8xl font-bold tracking-tight ${
+                                char === "." ? "text-[#31AAA9]" : "text-white"
+                              }`}
+                            >
+                              {char}
+                            </motion.span>
+                          ))}
+                        </div>
+
+                        {/* Subtle animated accent line under Hello. */}
+                        <motion.div
+                          initial={{ scaleX: 0, opacity: 0 }}
+                          animate={{ scaleX: 1, opacity: 1 }}
+                          transition={{ delay: 0.45, duration: 0.65, ease: "easeOut" }}
+                          className="h-0.5 w-28 sm:w-36 mt-2 rounded-full origin-center"
+                          style={{
+                            background:
+                              "linear-gradient(90deg, #A82020 0%, #F8E0A4 50%, #31AAA9 100%)",
+                          }}
+                        />
+                      </motion.div>
+                    ) : (
+                      /* ── Stage 2: Clean Studio Reveal ── */
+                      <motion.div
+                        key="reveal-stage"
+                        initial={{ opacity: 0, y: 26, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 12 }}
+                        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                        className="flex flex-col items-center px-4"
+                      >
+                        {/* Bold & Stylish AR Monogram Emblem */}
+                        <motion.div
+                          initial={{ scale: 0.75, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          transition={{ delay: 0.08, type: "spring", stiffness: 260, damping: 20 }}
+                          className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center bg-[#A82020] text-[#F8E0A4] shadow-2xl border-2 border-[#F8E0A4]/60 mb-6 overflow-hidden"
+                          style={{
+                            boxShadow:
+                              "0 12px 35px rgba(168, 32, 32, 0.45), inset 0 1px 2px rgba(248, 224, 164, 0.35)",
+                          }}
+                        >
+                          <div
+                            className="absolute inset-0 pointer-events-none opacity-25"
+                            style={{
+                              background:
+                                "linear-gradient(135deg, #F8E0A4 0%, transparent 55%)",
+                            }}
+                          />
+                          <span className="relative font-serif font-black text-2xl sm:text-3xl tracking-tighter leading-none">
+                            AR
+                          </span>
+                        </motion.div>
+
+                        {/* Name in Crisp White with Subtle Accent */}
+                        <motion.h2
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 0.16, duration: 0.4 }}
+                          className="font-serif text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-wide text-white leading-tight"
+                        >
+                          Akash Raj
+                        </motion.h2>
+
+                        {/* Role in Subtle Teal/Cream Accent */}
+                        <motion.p
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 0.24, duration: 0.4 }}
+                          className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#31AAA9] mt-3"
+                        >
+                          Web Design &amp; Development
+                        </motion.p>
+
+                        {/* Divider */}
+                        <motion.div
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{ delay: 0.3, duration: 0.5 }}
+                          className="h-px w-20 bg-[#F8E0A4]/50 my-5"
+                        />
+
+                        {/* White Description */}
+                        <motion.p
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 0.34, duration: 0.4 }}
+                          className="text-sm sm:text-base text-white/90 font-light max-w-md leading-relaxed"
+                        >
+                          Designed and built for{" "}
+                          <span className="text-[#F8E0A4] font-medium">
+                            Bright Tooth Multispeciality Dental Care
+                          </span>
+                          .
+                        </motion.p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
 
-      {/* ── Magnetic Signature Trigger ──────────────────────── */}
+      {/* ── Magnetic Footer Signature Trigger ───────────────── */}
       <motion.button
         ref={btnRef}
         type="button"
@@ -191,7 +263,7 @@ export default function CreatorSignature() {
         style={{ x: springX, y: springY }}
         whileTap={{ scale: 0.96 }}
         aria-expanded={open}
-        aria-label="Website crafted by Akash Raj — click for creator details"
+        aria-label="Website crafted by Akash Raj — click to open welcome showcase"
         className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border transition-all duration-300 cursor-pointer group focus:outline-none ${
           active
             ? "border-[#F8E0A4]/55 bg-gradient-to-r from-[#A82020]/30 via-black/40 to-[#31AAA9]/25 shadow-[0_0_20px_rgba(49,170,169,0.28)]"
